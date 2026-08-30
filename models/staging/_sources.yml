@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned customer attributes from raw seed.
+    columns:
+      - name: customer_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: Cleaned order events from raw seed.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+
+  - name: stg_payments
+    description: Cleaned payments; amount converted to USD.
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null

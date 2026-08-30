@@ -1,0 +1,8 @@
+# Copy to profiles.yml (gitignored) or set DBT_PROFILES_DIR to this folder.
+jaffle_shop:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'jaffle_shop.duckdb'
+      threads: 4
