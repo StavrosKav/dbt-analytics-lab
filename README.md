@@ -1,15 +1,10 @@
-# jaffle_shop — dbt analytics lab
+# dbt analytics lab
 
-Local **dbt + DuckDB** project: seeds → staging → marts.
+Small dbt project on DuckDB. Data is the jaffle shop sample (customers, orders, payments).
 
-Honest wording for a CV / LinkedIn: *hands-on dbt lab*, not production client work.
+No cloud account. `dbt build` runs fully offline.
 
-## Stack
-
-- **dbt-core** + **dbt-duckdb** (no cloud account for this lab)
-- Sample data: classic jaffle shop (customers, orders, payments)
-
-## Setup
+## Setup (Windows)
 
 ```powershell
 python -m venv .venv
@@ -21,29 +16,21 @@ $env:DBT_PROFILES_DIR = "$PWD\profiles"
 
 Linux / macOS: `source .venv/bin/activate` and `cp` instead of `copy`.
 
-## Commands
+`profiles.yml` is gitignored. Use the example file.
 
-```powershell
-dbt debug          # connection OK?
-dbt seed           # load CSVs
-dbt run            # build staging + marts
-dbt test           # uniqueness / not_null / accepted_values
-dbt build          # seed + run + test in one go
+## Run
+
+```
+dbt debug
+dbt build
 ```
 
-## Model layers
+`dbt build` = seed + run + test.
 
-| Layer | Models | Idea |
-|---|---|---|
-| **seeds** | `raw_*` CSVs | Raw-ish source |
-| **staging** | `stg_customers`, `stg_orders`, `stg_payments` | Rename, light clean |
-| **marts** | `dim_customers`, `fct_orders` | Business-ready tables |
+## Models
 
-## What to say in interviews
+- `stg_customers`, `stg_orders`, `stg_payments` — rename columns, payments in USD
+- `dim_customers` — one row per customer (first/last order, order count)
+- `fct_orders` — one row per order with amount paid
 
-> I used dbt to model a small retail dataset with a staging layer and marts (customer dimension + order facts), tests on primary keys, and a local DuckDB warehouse so the full `dbt build` runs offline.
-
-## Next (Week 2–3 of upskill plan)
-
-- Power BI / DAX on `fct_orders` + `dim_customers`
-- Optional: port models to Snowflake or BigQuery free tier
+Tests: unique / not_null on keys, accepted_values on order status.
